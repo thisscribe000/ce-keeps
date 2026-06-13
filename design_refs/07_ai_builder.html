@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Show Builder | CE Keeps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 2s linear infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#3e4758",
+                      "inverse-on-surface": "#ebf1ff",
+                      "error": "#ba1a1a",
+                      "background": "#f9f9ff",
+                      "tertiary-fixed": "#dbe1ff",
+                      "on-primary-container": "#d4dcff",
+                      "on-tertiary-container": "#d3dbff",
+                      "primary-fixed-dim": "#b5c4ff",
+                      "surface-container-high": "#e2e8f8",
+                      "on-primary-fixed-variant": "#003dab",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#e7eefe",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c3c5d7",
+                      "tertiary": "#35477a",
+                      "inverse-surface": "#2a313d",
+                      "surface-bright": "#f9f9ff",
+                      "secondary-container": "#d7e0f5",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#434654",
+                      "surface-container-highest": "#dce2f3",
+                      "on-secondary-fixed": "#131c2b",
+                      "on-surface": "#151c27",
+                      "inverse-primary": "#b5c4ff",
+                      "tertiary-container": "#4d5f93",
+                      "on-background": "#151c27",
+                      "surface-container-low": "#f0f3ff",
+                      "on-primary-fixed": "#00174d",
+                      "primary": "#003fb1",
+                      "on-tertiary-fixed": "#011849",
+                      "surface-tint": "#1353d8",
+                      "surface-dim": "#d3daea",
+                      "surface": "#f9f9ff",
+                      "primary-fixed": "#dbe1ff",
+                      "on-primary": "#ffffff",
+                      "secondary": "#565f70",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#dce2f3",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed-dim": "#b3c5ff",
+                      "on-secondary-container": "#5a6374",
+                      "secondary-fixed-dim": "#bec7db",
+                      "primary-container": "#1a56db",
+                      "secondary-fixed": "#dae3f7",
+                      "on-tertiary-fixed-variant": "#334577",
+                      "outline": "#737686"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "24px",
+                      "container-max": "1200px",
+                      "margin-mobile": "16px",
+                      "gutter": "16px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Top Navigation Shell -->
+<header class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">CE Keeps</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a lighting technician in a modern, high-tech control room environment. The lighting is crisp and blue-toned, highlighting the person's focused expression. The background features blurred equipment and server racks, maintaining the clean, industrial aesthetic of a premium asset management application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBot1Jd7mFn5qsPQjtDR8GGZPj2TL9wz850ma_PoXjQU1ZO7n1hgJDpe0ilGQwmywTUyz3Zd6WlLkT16Fl1ujEIyQAPfRMcoYZahnZDy7yOOcRiurZCk3WvvreeiLhv--GB9mrYS46i8tVaM49HaviE3lnLADxdvQInl7ZL7H1CgjV2HoLfLbOW9SQrBRSNHwlOrejBhztpQKJn6JZMUTcaP3z-3B4kft4lZkrilXlqlcil2yPIrzr9EJzOykYpPNmSXbNQ7-QhzCqy"/>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-6">
+<!-- Info Banner -->
+<section class="mb-8 p-4 bg-tertiary-container rounded-xl flex items-start gap-4 shadow-sm border border-outline-variant/30">
+<div class="bg-on-tertiary-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-tertiary-fixed" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h3 class="text-on-primary-container font-headline-sm text-headline-sm mb-1">AI Assistant</h3>
+<p class="text-on-primary-container/80 text-body-md font-body-md">Tell us about your upcoming event and our AI will suggest the optimal equipment kit based on venue size and historical show data.</p>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Form Section -->
+<section class="lg:col-span-5 space-y-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<h2 class="text-headline-sm font-headline-sm mb-6">Show Details</h2>
+<form class="space-y-5" id="builderForm">
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-secondary ml-1">Show Title</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="e.g. Summer Gala 2024" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-secondary ml-1">Date</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="date"/>
+</div>
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-secondary ml-1">Venue (Optional)</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="e.g. Metropolitan Hall" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-secondary ml-1">Notes (Optional)</label>
+<textarea class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all h-24 resize-none" placeholder="Specific requirements or stage dimensions..."></textarea>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-4 rounded-xl font-semibold flex justify-center items-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all mt-4" onclick="generateSuggestions()" type="button">
+<span>Generate Equipment List</span>
+<span class="material-symbols-outlined" data-icon="temp_preferences_custom">temp_preferences_custom</span>
+</button>
+</form>
+</div>
+</section>
+<!-- Results Section -->
+<section class="lg:col-span-7">
+<!-- Loading State (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center h-64 bg-surface-container-low rounded-xl border border-dashed border-outline" id="loadingState">
+<span class="material-symbols-outlined text-primary text-5xl animate-spin-slow" data-icon="progress_activity">progress_activity</span>
+<p class="mt-4 text-headline-sm font-headline-sm text-primary">Thinking...</p>
+<p class="text-secondary text-body-md mt-2">Analyzing warehouse inventory and show history</p>
+</div>
+<!-- Results List (Hidden by default) -->
+<div class="hidden space-y-4" id="resultsContent">
+<div class="flex items-center justify-between mb-4 px-2">
+<div class="flex items-center gap-2">
+<h2 class="text-headline-sm font-headline-sm">Suggested Equipment</h2>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-label-md font-label-md">8 Items</span>
+</div>
+<button class="text-primary font-semibold text-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                            Filter
+                        </button>
+</div>
+<div class="space-y-3">
+<!-- Suggestion Row 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant flex items-center gap-4 hover:border-primary/50 transition-colors group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div class="p-2 bg-surface-container-high rounded-lg text-secondary group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-semibold text-on-surface">LED Par Can 64 RGBW</h4>
+<p class="text-secondary text-label-md">Recommended for front wash based on venue size.</p>
+</div>
+<div class="flex items-center bg-secondary-container rounded-lg p-1">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-on-secondary-fixed-variant/10 rounded">-</button>
+<span class="w-8 text-center font-bold">12</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-on-secondary-fixed-variant/10 rounded">+</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant flex items-center gap-4 hover:border-primary/50 transition-colors group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div class="p-2 bg-surface-container-high rounded-lg text-secondary group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="speaker">speaker</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-semibold text-on-surface">QSC K12.2 Active Speaker</h4>
+<p class="text-secondary text-label-md">Main PA system; sufficient coverage for 200 pax.</p>
+</div>
+<div class="flex items-center bg-secondary-container rounded-lg p-1">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-on-secondary-fixed-variant/10 rounded">-</button>
+<span class="w-8 text-center font-bold">4</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-on-secondary-fixed-variant/10 rounded">+</button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant flex items-center gap-4 hover:border-primary/50 transition-colors group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div class="p-2 bg-surface-container-high rounded-lg text-secondary group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-semibold text-on-surface">XLR Cable 10m (Pack of 5)</h4>
+<p class="text-secondary text-label-md">Estimated routing for suggested PA and wash.</p>
+</div>
+<div class="flex items-center bg-secondary-container rounded-lg p-1">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-on-secondary-fixed-variant/10 rounded">-</button>
+<span class="w-8 text-center font-bold">3</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-on-secondary-fixed-variant/10 rounded">+</button>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant flex items-center gap-4 hover:border-primary/50 transition-colors group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div class="p-2 bg-surface-container-high rounded-lg text-secondary group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="theater_comedy">theater_comedy</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-semibold text-on-surface">Black Stage Drape 6x3m</h4>
+<p class="text-secondary text-label-md">Standard backdrop for "Metropolitan Hall".</p>
+</div>
+<div class="flex items-center bg-secondary-container rounded-lg p-1">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-on-secondary-fixed-variant/10 rounded">-</button>
+<span class="w-8 text-center font-bold">2</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-on-secondary-fixed-variant/10 rounded">+</button>
+</div>
+</div>
+</div>
+<div class="pt-6">
+<button class="w-full bg-primary-container text-on-primary-container py-4 rounded-xl font-bold flex justify-center items-center gap-2 shadow-lg shadow-primary/20 hover:scale-[1.01] transition-all">
+<span>Create Show (21 items)</span>
+<span class="material-symbols-outlined" data-icon="add_task">add_task</span>
+</button>
+</div>
+</div>
+<!-- Empty State -->
+<div class="flex flex-col items-center justify-center h-full min-h-[400px] text-center px-12" id="emptyState">
+<div class="w-24 h-24 mb-6 bg-surface-container flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined text-4xl text-outline" data-icon="search_spark">search_spark</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-secondary">Ready to build?</h3>
+<p class="text-secondary/70 text-body-md mt-2 max-w-sm">Fill in the show details on the left and our AI will build a professional equipment list for you in seconds.</p>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe px-4 bg-surface/80 backdrop-blur-md border-t border-outline-variant z-50">
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-label-md font-label-md">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-secondary-container rounded-xl px-4 py-1 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="text-label-md font-label-md">Shows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-1 hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span class="text-label-md font-label-md">Tips</span>
+</a>
+</nav>
+<script>
+        function generateSuggestions() {
+            const emptyState = document.getElementById('emptyState');
+            const loadingState = document.getElementById('loadingState');
+            const resultsContent = document.getElementById('resultsContent');
+
+            emptyState.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+            resultsContent.classList.add('hidden');
+
+            // Simulate AI Processing
+            setTimeout(() => {
+                loadingState.classList.add('hidden');
+                resultsContent.classList.remove('hidden');
+            }, 2000);
+        }
+    </script>
+</body></html>

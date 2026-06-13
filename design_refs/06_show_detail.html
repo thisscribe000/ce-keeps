@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#3e4758",
+                        "inverse-on-surface": "#ebf1ff",
+                        "error": "#ba1a1a",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-primary-container": "#d4dcff",
+                        "on-tertiary-container": "#d3dbff",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "surface-container-high": "#e2e8f8",
+                        "on-primary-fixed-variant": "#003dab",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c5d7",
+                        "tertiary": "#35477a",
+                        "inverse-surface": "#2a313d",
+                        "surface-bright": "#f9f9ff",
+                        "secondary-container": "#d7e0f5",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#434654",
+                        "surface-container-highest": "#dce2f3",
+                        "on-secondary-fixed": "#131c2b",
+                        "on-surface": "#151c27",
+                        "inverse-primary": "#b5c4ff",
+                        "tertiary-container": "#4d5f93",
+                        "on-background": "#151c27",
+                        "surface-container-low": "#f0f3ff",
+                        "on-primary-fixed": "#00174d",
+                        "primary": "#003fb1",
+                        "on-tertiary-fixed": "#011849",
+                        "surface-tint": "#1353d8",
+                        "surface-dim": "#d3daea",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary": "#ffffff",
+                        "secondary": "#565f70",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#dce2f3",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#b3c5ff",
+                        "on-secondary-container": "#5a6374",
+                        "secondary-fixed-dim": "#bec7db",
+                        "primary-container": "#1a56db",
+                        "secondary-fixed": "#dae3f7",
+                        "on-tertiary-fixed-variant": "#334577",
+                        "outline": "#737686"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "24px",
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .checked-item {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        .glass-nav {
+            background: rgba(249, 249, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
+<!-- Top AppBar (Mobile View - Contextual Back) -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md text-primary dark:text-primary-fixed-dim docked full-width top-0 sticky z-50 border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-4">
+<button class="p-2 -ml-2 hover:bg-surface-container-high transition-colors rounded-full" onclick="history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface">Main Stage Setup</h1>
+</div>
+<div class="relative inline-block" id="menu-container">
+<button class="p-2 hover:bg-surface-container-high transition-colors rounded-full" onclick="toggleMenu()">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<!-- Dropdown Menu -->
+<div class="hidden absolute right-0 mt-2 w-48 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg z-[60] overflow-hidden" id="dropdown-menu">
+<button class="w-full text-left px-4 py-3 flex items-center gap-3 text-error hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">delete</span>
+<span class="font-label-md text-label-md">Delete Show</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6 space-y-6">
+<!-- Info Tiles Grid -->
+<div class="grid grid-cols-3 gap-3 md:gap-gutter">
+<div class="bg-surface-container-low border border-outline-variant p-4 rounded-xl flex flex-col gap-1">
+<span class="text-label-caps font-label-caps text-secondary uppercase">Date</span>
+<span class="text-body-lg font-body-lg text-on-surface-variant">Oct 24, 2024</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-4 rounded-xl flex flex-col gap-1">
+<span class="text-label-caps font-label-caps text-secondary uppercase">Venue</span>
+<span class="text-body-lg font-body-lg text-on-surface-variant">Arena A</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-4 rounded-xl flex flex-col gap-1">
+<span class="text-label-caps font-label-caps text-secondary uppercase">Items</span>
+<span class="text-body-lg font-body-lg text-on-surface-variant">12 Total</span>
+</div>
+</div>
+<!-- Notes Section -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4">
+<h3 class="text-label-caps font-label-caps text-secondary mb-2 uppercase">Internal Notes</h3>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                Check load capacity for Stage Left hoist. Crew call at 08:00. Ensure all wireless packs are fully charged before departure.
+            </p>
+</section>
+<!-- Equipment List Header & Progress -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<h2 class="text-headline-sm font-headline-sm">Equipment List</h2>
+<span class="text-label-md font-label-md text-primary font-bold">75% Ready</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[75%] transition-all duration-500"></div>
+</div>
+</div>
+<!-- Checklist -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden divide-y divide-outline-variant">
+<!-- Item 1: Checked -->
+<label class="flex items-center justify-between p-4 cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-4">
+<input checked="" class="hidden peer" type="checkbox"/>
+<div class="w-6 h-6 border-2 border-outline rounded flex items-center justify-center peer-checked:bg-success peer-checked:border-emerald-600 bg-emerald-600" style="background-color: #10b981; border-color: #059669;">
+<span class="material-symbols-outlined text-white text-[18px]">check</span>
+</div>
+<span class="text-body-lg font-body-lg checked-item">Line Array Module (K2)</span>
+</div>
+<span class="text-label-md font-label-md text-secondary bg-surface-container-high px-2 py-1 rounded">x8</span>
+</label>
+<!-- Item 2: Unchecked -->
+<label class="flex items-center justify-between p-4 cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-4">
+<input class="hidden peer" id="item-2" type="checkbox"/>
+<div class="w-6 h-6 border-2 border-outline-variant rounded flex items-center justify-center peer-checked:bg-emerald-600 peer-checked:border-emerald-600 transition-colors bg-white">
+<span class="material-symbols-outlined text-white text-[18px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+<span class="text-body-lg font-body-lg text-on-surface peer-checked:text-secondary peer-checked:line-through transition-all">Digital Mixing Console</span>
+</div>
+<span class="text-label-md font-label-md text-secondary bg-surface-container-high px-2 py-1 rounded">x1</span>
+</label>
+<!-- Item 3: Checked -->
+<label class="flex items-center justify-between p-4 cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-4">
+<input checked="" class="hidden peer" type="checkbox"/>
+<div class="w-6 h-6 rounded flex items-center justify-center" style="background-color: #10b981;">
+<span class="material-symbols-outlined text-white text-[18px]">check</span>
+</div>
+<span class="text-body-lg font-body-lg checked-item">XLR Cable Trunk</span>
+</div>
+<span class="text-label-md font-label-md text-secondary bg-surface-container-high px-2 py-1 rounded">x4</span>
+</label>
+<!-- Item 4: Unchecked -->
+<label class="flex items-center justify-between p-4 cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-4">
+<input class="hidden peer" type="checkbox"/>
+<div class="w-6 h-6 border-2 border-outline-variant rounded flex items-center justify-center peer-checked:bg-emerald-600 transition-colors bg-white">
+<span class="material-symbols-outlined text-white text-[18px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+<span class="text-body-lg font-body-lg text-on-surface peer-checked:text-secondary peer-checked:line-through">Wireless Handheld Mic</span>
+</div>
+<span class="text-label-md font-label-md text-secondary bg-surface-container-high px-2 py-1 rounded">x12</span>
+</label>
+</div>
+</main>
+<!-- Bottom Action Bar (Sticky) -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-surface/80 backdrop-blur-md border-t border-outline-variant flex flex-col md:flex-row gap-3 md:justify-center z-40">
+<div class="max-w-container-max w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 px-6 py-3 border border-primary text-primary font-semibold rounded-xl hover:bg-primary-container/10 transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined">add</span>
+<span class="text-body-lg font-body-lg">Add Item</span>
+</button>
+<button class="flex items-center justify-center gap-2 px-6 py-3 bg-primary text-on-primary font-semibold rounded-xl hover:opacity-90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">play_arrow</span>
+<span class="text-body-lg font-body-lg">Start Show</span>
+</button>
+</div>
+</div>
+<!-- Script for UI Interactions -->
+<script>
+        function toggleMenu() {
+            const menu = document.getElementById('dropdown-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const container = document.getElementById('menu-container');
+            const menu = document.getElementById('dropdown-menu');
+            if (!container.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // Toggle strikethrough logic (demo for the unchecked items)
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const text = this.closest('label').querySelector('.text-body-lg');
+                const box = this.nextElementSibling;
+                
+                if (this.checked) {
+                    text.classList.add('checked-item');
+                    box.style.backgroundColor = '#10b981';
+                    box.style.borderColor = '#059669';
+                    box.querySelector('.material-symbols-outlined').classList.remove('opacity-0');
+                } else {
+                    text.classList.remove('checked-item');
+                    box.style.backgroundColor = '#ffffff';
+                    box.style.borderColor = ''; // reset to tailwind class border-outline-variant
+                    box.querySelector('.material-symbols-outlined').classList.add('opacity-0');
+                }
+            });
+        });
+    </script>
+</body></html>

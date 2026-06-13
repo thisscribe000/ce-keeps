@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tips &amp; Notes - CE Keeps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#3e4758",
+                        "inverse-on-surface": "#ebf1ff",
+                        "error": "#ba1a1a",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-primary-container": "#d4dcff",
+                        "on-tertiary-container": "#d3dbff",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "surface-container-high": "#e2e8f8",
+                        "on-primary-fixed-variant": "#003dab",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c5d7",
+                        "tertiary": "#35477a",
+                        "inverse-surface": "#2a313d",
+                        "surface-bright": "#f9f9ff",
+                        "secondary-container": "#d7e0f5",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#434654",
+                        "surface-container-highest": "#dce2f3",
+                        "on-secondary-fixed": "#131c2b",
+                        "on-surface": "#151c27",
+                        "inverse-primary": "#b5c4ff",
+                        "tertiary-container": "#4d5f93",
+                        "on-background": "#151c27",
+                        "surface-container-low": "#f0f3ff",
+                        "on-primary-fixed": "#00174d",
+                        "primary": "#003fb1",
+                        "on-tertiary-fixed": "#011849",
+                        "surface-tint": "#1353d8",
+                        "surface-dim": "#d3daea",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary": "#ffffff",
+                        "secondary": "#565f70",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#dce2f3",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#b3c5ff",
+                        "on-secondary-container": "#5a6374",
+                        "secondary-fixed-dim": "#bec7db",
+                        "primary-container": "#1a56db",
+                        "secondary-fixed": "#dae3f7",
+                        "on-tertiary-fixed-variant": "#334577",
+                        "outline": "#737686"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "24px",
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .bottom-sheet {
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bottom-sheet.open {
+            transform: translateY(0);
+        }
+        .tip-card {
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .tip-card:active {
+            transform: scale(0.98);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- Top App Bar -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md text-primary dark:text-primary-fixed-dim docked full-width top-0 sticky z-50 border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-headline-md hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-full p-2">menu</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">CE Keeps</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center bg-primary text-on-primary rounded-full p-2 hover:opacity-90 active:scale-95 transition-all" onclick="toggleBottomSheet()">
+<span class="material-symbols-outlined">add</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged male technician in a clean, minimalist studio environment. He has a friendly expression and is wearing a dark navy polo shirt. The lighting is soft and high-key, highlighting clean lines and a professional, reliable atmosphere consistent with a modern corporate equipment management platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3Q3ajsiFLCCmGOT7Ort_Pgy9WYuTKnsnsJFUJFFldCglYiVT6dWv1cKhHhetwCjjPPee8vRCPgMOK5AyHEiCQoIrohK93Lj8jQeUFiXzAZu9uBVsEBpMw7o5pwyM8zFobYOVdRnY-a799qKKyQB-I4-El5STP9Ag1cVFLs8L0FpdwWjjpieI5dQBsEr1-Cni1Cskcgi-EQLIdhjfY9qDrX2SeNDobxlwHqriS87Huh6aNw00IFF8mTv0jy-jykFlYhg_wu8YDTayU"/>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6 pb-32">
+<!-- Search Bar -->
+<div class="relative mb-8">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none text-body-lg font-body-lg" placeholder="Search tips and notes..." type="text"/>
+</div>
+<!-- Tips Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="tips-container">
+<!-- Tip Card 1 -->
+<div class="tip-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 hover:border-primary transition-all cursor-pointer group relative overflow-hidden" oncontextmenu="return false;" onmousedown="startLongPress(this)" onmouseleave="cancelLongPress()" onmouseup="cancelLongPress()">
+<div class="flex justify-between items-start mb-3">
+<span class="px-2 py-1 rounded-lg bg-secondary-container text-on-secondary-container text-label-md font-label-md">Audio</span>
+<span class="text-outline text-label-md font-label-md">Oct 24, 2023</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm mb-2 text-on-surface">XLR Cable Management</h3>
+<p class="text-on-surface-variant text-body-md line-clamp-3">Always use the 'over-under' wrapping technique to prevent internal wire strain and ensure the cables lie flat on the floor during events.</p>
+<div class="absolute inset-0 bg-error/10 opacity-0 group-active:opacity-100 transition-opacity pointer-events-none"></div>
+</div>
+<!-- Tip Card 2 -->
+<div class="tip-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 hover:border-primary transition-all cursor-pointer group relative overflow-hidden" onmousedown="startLongPress(this)" onmouseleave="cancelLongPress()" onmouseup="cancelLongPress()">
+<div class="flex justify-between items-start mb-3">
+<span class="px-2 py-1 rounded-lg bg-secondary-container text-on-secondary-container text-label-md font-label-md">Lighting</span>
+<span class="text-outline text-label-md font-label-md">Oct 22, 2023</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm mb-2 text-on-surface">LED Panel Diffusion</h3>
+<p class="text-on-surface-variant text-body-md line-clamp-3">If the light is too harsh on skin tones, use a double layer of 216 diffusion gel. It cuts about 1.5 stops but creates a much softer fall-off.</p>
+</div>
+<!-- Tip Card 3 -->
+<div class="tip-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 hover:border-primary transition-all cursor-pointer group relative overflow-hidden" onmousedown="startLongPress(this)" onmouseleave="cancelLongPress()" onmouseup="cancelLongPress()">
+<div class="flex justify-between items-start mb-3">
+<span class="px-2 py-1 rounded-lg bg-secondary-container text-on-secondary-container text-label-md font-label-md">Safety</span>
+<span class="text-outline text-label-md font-label-md">Oct 15, 2023</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm mb-2 text-on-surface">Rigging Inspection</h3>
+<p class="text-on-surface-variant text-body-md line-clamp-3">Pre-show check for all safety bonds. Ensure they are looped through the fixture handle and not just the clamp for secondary protection.</p>
+</div>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-20 text-center" id="empty-state">
+<div class="w-24 h-24 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-outline text-5xl">lightbulb_outline</span>
+</div>
+<h2 class="text-headline-md font-headline-md mb-2">No tips yet</h2>
+<p class="text-on-surface-variant mb-8 max-w-xs">Start building your knowledge base by adding your first equipment tip or note.</p>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-xl font-semibold hover:opacity-90 active:scale-95 transition-all" onclick="toggleBottomSheet()">Add a tip</button>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe px-4 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-t border-outline-variant dark:border-outline z-50">
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim px-4 py-1 hover:bg-surface-container dark:hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim px-4 py-1 hover:bg-surface-container dark:hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-label-md font-label-md">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim px-4 py-1 hover:bg-surface-container dark:hover:bg-surface-container-high rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="text-label-md font-label-md">Shows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-secondary-container dark:bg-on-secondary-fixed-variant rounded-xl px-4 py-1 scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span class="text-label-md font-label-md">Tips</span>
+</a>
+</nav>
+<!-- Bottom Sheet Modal -->
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-sm z-[60] hidden transition-opacity" id="sheet-overlay" onclick="toggleBottomSheet()"></div>
+<div class="bottom-sheet fixed bottom-0 left-0 right-0 bg-surface rounded-t-3xl z-[70] max-h-[795px] overflow-y-auto px-margin-mobile pb-12 shadow-2xl" id="bottom-sheet">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full mx-auto my-4"></div>
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-headline-md font-headline-md">New Tip</h2>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container rounded-full p-1" onclick="toggleBottomSheet()">close</button>
+</div>
+<div class="space-y-6">
+<!-- Title Field -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">Title</label>
+<input class="w-full bg-white border border-outline rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary focus:border-primary outline-none" placeholder="Enter a concise title" type="text"/>
+</div>
+<!-- Category Chips -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">Category</label>
+<div class="flex gap-2 overflow-x-auto scrollbar-hide py-1 -mx-margin-mobile px-margin-mobile">
+<button class="flex-none px-5 py-2 rounded-full border border-primary bg-secondary-container text-primary font-medium text-label-md transition-all">General</button>
+<button class="flex-none px-5 py-2 rounded-full border border-outline text-on-surface-variant font-medium text-label-md hover:border-primary transition-all">Audio</button>
+<button class="flex-none px-5 py-2 rounded-full border border-outline text-on-surface-variant font-medium text-label-md hover:border-primary transition-all">Lighting</button>
+<button class="flex-none px-5 py-2 rounded-full border border-outline text-on-surface-variant font-medium text-label-md hover:border-primary transition-all">Video</button>
+<button class="flex-none px-5 py-2 rounded-full border border-outline text-on-surface-variant font-medium text-label-md hover:border-primary transition-all">Safety</button>
+</div>
+</div>
+<!-- Content Area -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">Note Content</label>
+<textarea class="w-full bg-white border border-outline rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary focus:border-primary outline-none resize-none" placeholder="Write your tip here..." rows="5"></textarea>
+</div>
+<!-- Save Button -->
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold text-body-lg shadow-lg shadow-primary/20 hover:opacity-90 active:scale-[0.98] transition-all" onclick="toggleBottomSheet()">Save Tip</button>
+</div>
+</div>
+<script>
+        function toggleBottomSheet() {
+            const sheet = document.getElementById('bottom-sheet');
+            const overlay = document.getElementById('sheet-overlay');
+            sheet.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+
+        let longPressTimer;
+        function startLongPress(element) {
+            longPressTimer = setTimeout(() => {
+                if (confirm('Delete this tip?')) {
+                    element.style.transform = 'scale(0.8)';
+                    element.style.opacity = '0';
+                    setTimeout(() => {
+                        element.remove();
+                        checkEmpty();
+                    }, 200);
+                }
+            }, 800);
+        }
+
+        function cancelLongPress() {
+            clearTimeout(longPressTimer);
+        }
+
+        function checkEmpty() {
+            const container = document.getElementById('tips-container');
+            const empty = document.getElementById('empty-state');
+            if (container.children.length === 0) {
+                container.classList.add('hidden');
+                empty.classList.remove('hidden');
+            }
+        }
+
+        // Category Chip Selection Logic
+        const chips = document.querySelectorAll('#bottom-sheet button.flex-none');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('bg-secondary-container', 'text-primary', 'border-primary');
+                    c.classList.add('border-outline', 'text-on-surface-variant');
+                });
+                chip.classList.add('bg-secondary-container', 'text-primary', 'border-primary');
+                chip.classList.remove('border-outline', 'text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Add Item - CE Keeps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        /* Custom iOS-style inset list styling */
+        .ios-inset-group {
+            margin-left: 16px;
+            margin-right: 16px;
+            border-radius: 12px;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+        .ios-row {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .ios-row:last-child {
+            border-bottom: none;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+        }
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#3e4758",
+                        "inverse-on-surface": "#ebf1ff",
+                        "error": "#ba1a1a",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-primary-container": "#d4dcff",
+                        "on-tertiary-container": "#d3dbff",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "surface-container-high": "#e2e8f8",
+                        "on-primary-fixed-variant": "#003dab",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c5d7",
+                        "tertiary": "#35477a",
+                        "inverse-surface": "#2a313d",
+                        "surface-bright": "#f9f9ff",
+                        "secondary-container": "#d7e0f5",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#434654",
+                        "surface-container-highest": "#dce2f3",
+                        "on-secondary-fixed": "#131c2b",
+                        "on-surface": "#151c27",
+                        "inverse-primary": "#b5c4ff",
+                        "tertiary-container": "#4d5f93",
+                        "on-background": "#151c27",
+                        "surface-container-low": "#f0f3ff",
+                        "on-primary-fixed": "#00174d",
+                        "primary": "#003fb1",
+                        "on-tertiary-fixed": "#011849",
+                        "surface-tint": "#1353d8",
+                        "surface-dim": "#d3daea",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary": "#ffffff",
+                        "secondary": "#565f70",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#dce2f3",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#b3c5ff",
+                        "on-secondary-container": "#5a6374",
+                        "secondary-fixed-dim": "#bec7db",
+                        "primary-container": "#1a56db",
+                        "secondary-fixed": "#dae3f7",
+                        "on-tertiary-fixed-variant": "#334577",
+                        "outline": "#737686"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "24px",
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen pb-24">
+<!-- Top Navigation Bar -->
+<header class="bg-surface/80 ios-blur sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<button aria-label="Go back" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back_ios_new</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-primary">Add Item</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-secondary">person</span>
+</div>
+</header>
+<main class="max-w-[800px] mx-auto py-8 space-y-6">
+<!-- Category Selection Section -->
+<section class="px-margin-mobile">
+<h2 class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider mb-3 px-1">Category</h2>
+<div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+<!-- Category Chip: Audio -->
+<button class="category-chip flex flex-col items-center justify-center p-4 bg-surface-container rounded-xl border border-outline-variant hover:bg-secondary-container transition-all group" onclick="selectCategory(this)" type="button">
+<span class="material-symbols-outlined text-secondary group-[.active]:text-primary mb-1">volume_up</span>
+<span class="text-label-md font-label-md text-secondary group-[.active]:text-primary">Audio</span>
+</button>
+<!-- Category Chip: Lighting -->
+<button class="category-chip flex flex-col items-center justify-center p-4 bg-surface-container rounded-xl border border-outline-variant hover:bg-secondary-container transition-all group active" onclick="selectCategory(this)" type="button">
+<span class="material-symbols-outlined text-primary mb-1">lightbulb</span>
+<span class="text-label-md font-label-md text-primary">Lighting</span>
+</button>
+<!-- Category Chip: Video -->
+<button class="category-chip flex flex-col items-center justify-center p-4 bg-surface-container rounded-xl border border-outline-variant hover:bg-secondary-container transition-all group" onclick="selectCategory(this)" type="button">
+<span class="material-symbols-outlined text-secondary group-[.active]:text-primary mb-1">videocam</span>
+<span class="text-label-md font-label-md text-secondary group-[.active]:text-primary">Video</span>
+</button>
+<!-- Category Chip: Staging -->
+<button class="category-chip flex flex-col items-center justify-center p-4 bg-surface-container rounded-xl border border-outline-variant hover:bg-secondary-container transition-all group" onclick="selectCategory(this)" type="button">
+<span class="material-symbols-outlined text-secondary group-[.active]:text-primary mb-1">layers</span>
+<span class="text-label-md font-label-md text-secondary group-[.active]:text-primary">Staging</span>
+</button>
+<!-- Category Chip: Cabling -->
+<button class="category-chip flex flex-col items-center justify-center p-4 bg-surface-container rounded-xl border border-outline-variant hover:bg-secondary-container transition-all group" onclick="selectCategory(this)" type="button">
+<span class="material-symbols-outlined text-secondary group-[.active]:text-primary mb-1">settings_input_component</span>
+<span class="text-label-md font-label-md text-secondary group-[.active]:text-primary">Cabling</span>
+</button>
+<!-- Category Chip: Other -->
+<button class="category-chip flex flex-col items-center justify-center p-4 bg-surface-container rounded-xl border border-outline-variant hover:bg-secondary-container transition-all group" onclick="selectCategory(this)" type="button">
+<span class="material-symbols-outlined text-secondary group-[.active]:text-primary mb-1">more_horiz</span>
+<span class="text-label-md font-label-md text-secondary group-[.active]:text-primary">Other</span>
+</button>
+</div>
+</section>
+<!-- General Information Group -->
+<div class="ios-inset-group">
+<div class="ios-row flex flex-col gap-1 focus-within:bg-surface-container-low transition-colors">
+<label class="text-label-md font-label-md text-primary" for="equipment_name">Equipment Name</label>
+<input class="bg-transparent text-body-lg font-body-lg text-on-surface border-none p-0 focus:ring-0 w-full" id="equipment_name" name="equipment_name" placeholder="e.g. ARRI SkyPanel S60-C" type="text"/>
+</div>
+<div class="flex border-b border-outline-variant md:border-b-0">
+<div class="ios-row flex-1 flex flex-col gap-1 border-r border-outline-variant focus-within:bg-surface-container-low transition-colors">
+<label class="text-label-md font-label-md text-primary" for="brand">Brand</label>
+<input class="bg-transparent text-body-lg font-body-lg text-on-surface border-none p-0 focus:ring-0 w-full" id="brand" name="brand" placeholder="ARRI" type="text"/>
+</div>
+<div class="ios-row flex-1 flex flex-col gap-1 focus-within:bg-surface-container-low transition-colors">
+<label class="text-label-md font-label-md text-primary" for="model">Model</label>
+<input class="bg-transparent text-body-lg font-body-lg text-on-surface border-none p-0 focus:ring-0 w-full" id="model" name="model" placeholder="S60-C" type="text"/>
+</div>
+</div>
+</div>
+<!-- Details Group -->
+<div class="ios-inset-group">
+<div class="flex border-b border-outline-variant">
+<div class="ios-row flex-1 flex flex-col gap-1 border-r border-outline-variant focus-within:bg-surface-container-low transition-colors">
+<label class="text-label-md font-label-md text-primary" for="serial_number">Serial Number</label>
+<input class="bg-transparent text-body-lg font-body-lg text-on-surface border-none p-0 focus:ring-0 w-full" id="serial_number" name="serial_number" placeholder="SN-82931-X" type="text"/>
+</div>
+<div class="ios-row w-32 flex flex-col gap-1 focus-within:bg-surface-container-low transition-colors">
+<label class="text-label-md font-label-md text-primary">Quantity</label>
+<div class="flex items-center justify-between">
+<button class="text-primary hover:bg-secondary-container rounded-full p-1 leading-none transition-colors" onclick="decrement('quantity')" type="button">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<input class="bg-transparent text-center text-body-lg font-body-lg text-on-surface border-none p-0 focus:ring-0 w-8 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" id="quantity" min="1" type="number" value="1"/>
+<button class="text-primary hover:bg-secondary-container rounded-full p-1 leading-none transition-colors" onclick="increment('quantity')" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="ios-row flex flex-col gap-1 focus-within:bg-surface-container-low transition-colors">
+<label class="text-label-md font-label-md text-primary" for="location">Location</label>
+<div class="relative">
+<select class="bg-transparent text-body-lg font-body-lg text-on-surface border-none p-0 focus:ring-0 w-full appearance-none" id="location" name="location">
+<option value="warehouse-a">Warehouse A - Bay 4</option>
+<option value="warehouse-b">Warehouse B - Shelf 12</option>
+<option value="on-site">On Site - Mobile Van 1</option>
+<option value="maintenance">Maintenance Shop</option>
+</select>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-outline pointer-events-none">unfold_more</span>
+</div>
+</div>
+</div>
+<!-- Notes Group -->
+<div class="ios-inset-group">
+<div class="ios-row flex flex-col gap-1 focus-within:bg-surface-container-low transition-colors">
+<label class="text-label-md font-label-md text-primary" for="notes">Notes</label>
+<textarea class="bg-transparent text-body-lg font-body-lg text-on-surface border-none p-0 focus:ring-0 w-full resize-none" id="notes" name="notes" placeholder="Add any specific details, maintenance schedules, or condition reports..." rows="4"></textarea>
+</div>
+</div>
+<!-- Action Button -->
+<div class="px-margin-mobile pt-4 pb-12">
+<button class="w-full bg-primary-container text-on-primary font-headline-sm h-14 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-primary/10" type="submit">
+<span class="material-symbols-outlined">add_circle</span>
+                Add Item
+            </button>
+<p class="text-center text-label-md font-label-md text-outline mt-4 italic">Automatically synced to the inventory cloud.</p>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Hidden on Add Item Screen but provided for context) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe px-4 bg-surface/80 ios-blur border-t border-outline-variant z-50 md:hidden">
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim px-4 py-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-secondary-container dark:bg-on-secondary-fixed-variant rounded-xl px-4 py-1 scale-95 transition-transform duration-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-label-md font-label-md">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim px-4 py-1" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="text-label-md font-label-md">Shows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim px-4 py-1" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="text-label-md font-label-md">Tips</span>
+</a>
+</nav>
+<script>
+        function selectCategory(button) {
+            // Remove active from all
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.classList.remove('active', 'bg-secondary-container');
+                chip.querySelector('span:first-child').classList.remove('text-primary');
+                chip.querySelector('span:first-child').classList.add('text-secondary');
+                chip.querySelector('span:last-child').classList.remove('text-primary');
+                chip.querySelector('span:last-child').classList.add('text-secondary');
+            });
+            
+            // Add to selected
+            button.classList.add('active', 'bg-secondary-container');
+            button.querySelector('span:first-child').classList.remove('text-secondary');
+            button.querySelector('span:first-child').classList.add('text-primary');
+            button.querySelector('span:last-child').classList.remove('text-secondary');
+            button.querySelector('span:last-child').classList.add('text-primary');
+        }
+
+        function increment(id) {
+            const el = document.getElementById(id);
+            el.value = parseInt(el.value) + 1;
+        }
+
+        function decrement(id) {
+            const el = document.getElementById(id);
+            if (parseInt(el.value) > 1) {
+                el.value = parseInt(el.value) - 1;
+            }
+        }
+    </script>
+</body></html>
